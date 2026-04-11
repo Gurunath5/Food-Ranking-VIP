@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+    <!-- ★★★★★ FIRST RANK (LUXURY VIP CARD) ★★★★★ -->
+    {%if first_rank %} 
+    <div class="top-ranker">
+        <img src="{% static 'images/hii.jpg' %}" alt="Rank 1">
+        <div class="top-info">
+            <h1>🥇 1st Rank</h1>
+            <h2>{{first_rank.name}}</h2>
+            <div class="top-amount">{{first_rank.amount}}</div>
+            <a href="https://instagram.com/username" class="insta-btn">Instagram</a>
+        </div>
+    </div>
+    {%endif%}
+
+    <!-- ★★★★★ OTHER RANKS (VERTICAL LIST) ★★★★★ -->
+    {% for i in remains %}
+    <div class="rank-list">
+
+        <div class="rank-row">
+            <div class="rank-info">
+                <div class="rank-number">{{forloop.counter|add:1}}</div>
+                <h3>{{i.name}}</h3>
+            </div>
+            <div class="rank-amount">₹{{i.amount}}</div>
+        </div>
+    </div>
+    {%endfor%}
+
+</body>
+</html>

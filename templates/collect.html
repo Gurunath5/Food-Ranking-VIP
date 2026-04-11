@@ -1,0 +1,32 @@
+<!-- receptionist.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receptionist Entry</title>
+    <link rel="stylesheet" href="{% static 'css/recep.css' %}">
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Customer Entry</h2>
+        <form action="{% url 'billl' %}" method="POST">
+            {% csrf_token %}
+
+            <label>Customer Name</label>
+            <input type="text" name="name" placeholder="Enter name" required />
+
+            <label>Phone Number</label>
+            <input type="text" name="number" placeholder="Enter phone number" required />
+
+            <label>Bill Amount</label>
+            <input type="number" name="amount" placeholder="Enter bill amount" required />
+
+            <button type='submit' class="submit-btn">Submit</button>
+        </form>
+    </div>
+
+</body>
+</html>
